@@ -1,8 +1,33 @@
-// Etapa 1 (E13): a ficha de um contato.
-//
-// Aqui entram, com export:
-//   criarContato(id, dados)       a ficha nova, com os textos limpos e favorito: false
-//   descreverContato(contato)     'Mariana Souza, (11) 98765-4321, Amigos'
-//   formatarAniversario(contato)  '30/10', ou 'sem data'
-//
-// O que cada uma recebe e devolve, com exemplos, está no enunciado do Projeto 2.
+
+const NOMES_DOS_GRUPOS = {
+  familia: 'Família',
+  amigos: 'Amigos',
+  trabalho: 'Trabalho'
+};
+
+export function criarContato(id, dados) {
+  return {
+    id,
+    nome: dados.nome.trim(),
+    telefone: dados.telefone.trim(),
+    email: dados.email.trim(),
+    grupo: dados.grupo,
+    aniversario: dados.aniversario,
+    favorito: false
+  };
+}
+
+export function descreverContato(contato) {
+  return `${contato.nome}, ${contato.telefone}, ${NOMES_DOS_GRUPOS[contato.grupo]}`;
+}
+
+export function formatarAniversario(contato) {
+  if (!contato.aniversario) {
+    return 'sem data';
+  }
+
+  const dia = String(contato.aniversario.dia).padStart(2, '0');
+  const mes = String(contato.aniversario.mes).padStart(2, '0');
+
+  return `${dia}/${mes}`;
+}
