@@ -1,9 +1,5 @@
 
-const NOMES_DOS_GRUPOS = {
-  familia: 'Família',
-  amigos: 'Amigos',
-  trabalho: 'Trabalho'
-};
+import { NOMES_DOS_GRUPOS } from './grupos.js';
 
 export function criarContato(id, dados) {
   return {

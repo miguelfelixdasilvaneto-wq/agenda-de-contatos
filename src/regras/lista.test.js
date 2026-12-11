@@ -5,7 +5,9 @@ import {
   nomesDosContatos,
   buscarPorId,
   buscarContatos,
-  ordenarPorNome
+  ordenarPorNome,
+  agruparPorLetra,
+  aniversariantesDoMes
 } from './lista.js';
 
 describe('nomesDosContatos', () => {
@@ -56,5 +58,37 @@ describe('ordenarPorNome', () => {
     ordenarPorNome(contatos);
 
     expect(contatos[0].nome).toBe('Mariana Souza');
+  });
+});
+
+describe('agruparPorLetra', () => {
+  test('deve agrupar os contatos pela primeira letra do nome', () => {
+    const grupos = agruparPorLetra(contatos);
+
+    expect(grupos.M.map(contato => contato.nome)).toEqual([
+      'Mariana Souza',
+      'Marcos Teixeira'
+    ]);
+  });
+
+  test('não deve alterar a lista original', () => {
+    agruparPorLetra(contatos);
+
+    expect(contatos[0].nome).toBe('Mariana Souza');
+  });
+});
+
+describe('aniversariantesDoMes', () => {
+  test('deve retornar os aniversariantes de outubro em ordem de dia', () => {
+    const aniversariantes = aniversariantesDoMes(contatos, 10);
+
+    expect(aniversariantes.map(contato => contato.nome)).toEqual([
+      'Juliana Ribeiro',
+      'Mariana Souza'
+    ]);
+  });
+
+  test('deve retornar uma lista vazia quando não houver aniversariantes', () => {
+    expect(aniversariantesDoMes(contatos, 13)).toEqual([]);
   });
 });
